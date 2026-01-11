@@ -840,15 +840,15 @@ perspectiveTransform
  */
 CV_EXPORTS_W Mat findHomography( InputArray srcPoints, InputArray dstPoints,
                                  int method = 0, double ransacReprojThreshold = 3,
-                                 OutputArray mask=noArray(), const int maxIters = 2000,
+                                 OutputArray mask=noArray(), OutputArray _metadata=noArray(), const int maxIters = 2000,
                                  const double confidence = 0.995);
 
 /** @overload */
 CV_EXPORTS Mat findHomography( InputArray srcPoints, InputArray dstPoints,
-                               OutputArray mask, int method = 0, double ransacReprojThreshold = 3 );
+                               OutputArray mask, OutputArray metadata, int method = 0, double ransacReprojThreshold = 3 );
 
 
-CV_EXPORTS_W Mat findHomography(InputArray srcPoints, InputArray dstPoints, OutputArray mask,
+CV_EXPORTS_W Mat findHomography(InputArray srcPoints, InputArray dstPoints, OutputArray mask, OutputArray metadata,
                    const UsacParams &params);
 
 /** @brief Computes an RQ decomposition of 3x3 matrices.

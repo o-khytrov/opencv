@@ -157,7 +157,7 @@ public:
         return false;
     }
 
-    bool run(InputArray _m1, InputArray _m2, OutputArray _model, OutputArray _mask) const CV_OVERRIDE
+    bool run(InputArray _m1, InputArray _m2, OutputArray _model, OutputArray _mask, OutputArray _metadata) const CV_OVERRIDE
     {
         bool result = false;
         Mat m1 = _m1.getMat(), m2 = _m2.getMat();
@@ -249,6 +249,11 @@ public:
         }
         else
             _model.release();
+        if (_metadata.needed()) {
+            Mat numItersMat(1, 1, CV_32S);
+            numItersMat.at<int>(0, 0) = iter;
+            _metadata.assign(numItersMat);
+        }
 
         return result;
     }
@@ -269,7 +274,7 @@ public:
                               int _modelPoints=0, double _confidence=0.99, int _maxIters=1000)
     : RANSACPointSetRegistrator(_cb, _modelPoints, 0, _confidence, _maxIters) {}
 
-    bool run(InputArray _m1, InputArray _m2, OutputArray _model, OutputArray _mask) const CV_OVERRIDE
+    bool run(InputArray _m1, InputArray _m2, OutputArray _model, OutputArray _mask, OutputArray metadata = noArray()) const CV_OVERRIDE
     {
         const double outlierRatio = 0.45;
         bool result = false;

@@ -355,7 +355,7 @@ static bool createAndRunRHORegistrator(double confidence,
 
 
 cv::Mat cv::findHomography( InputArray _points1, InputArray _points2,
-                            int method, double ransacReprojThreshold, OutputArray _mask,
+                            int method, double ransacReprojThreshold, OutputArray _mask, OutputArray _metadata,
                             const int maxIters, const double confidence)
 {
     CV_INSTRUMENT_REGION();
@@ -404,7 +404,7 @@ cv::Mat cv::findHomography( InputArray _points1, InputArray _points2,
         result = cb->runKernel(src, dst, H) > 0;
     }
     else if( method == RANSAC )
-        result = createRANSACPointSetRegistrator(cb, 4, ransacReprojThreshold, confidence, maxIters)->run(src, dst, H, tempMask);
+        result = createRANSACPointSetRegistrator(cb, 4, ransacReprojThreshold, confidence, maxIters)->run(src, dst, H, tempMask, _metadata);
     else if( method == LMEDS )
         result = createLMeDSPointSetRegistrator(cb, 4, confidence, maxIters)->run(src, dst, H, tempMask);
     else if( method == RHO )
@@ -463,13 +463,13 @@ cv::Mat cv::findHomography( InputArray _points1, InputArray _points2,
 }
 
 cv::Mat cv::findHomography( InputArray _points1, InputArray _points2,
-                           OutputArray _mask, int method, double ransacReprojThreshold )
+                           OutputArray _mask, OutputArray _metadata, int method, double ransacReprojThreshold )
 {
     return cv::findHomography(_points1, _points2, method, ransacReprojThreshold, _mask);
 }
 
 
-cv::Mat cv::findHomography(InputArray srcPoints, InputArray dstPoints, OutputArray mask,
+cv::Mat cv::findHomography(InputArray srcPoints, InputArray dstPoints, OutputArray mask, OutputArray metadata,
                    const UsacParams &params) {
     Ptr<usac::Model> model;
     usac::setParameters(model, usac::EstimationMethod::HOMOGRAPHY, params, mask.needed());
@@ -806,7 +806,7 @@ public:
         Mat F(count == 7 ? 9 : 3, 3, CV_64F, f);
         int n = count == 7 ? run7Point(m1, m2, F) : run8Point(m1, m2, F);
 
-        if( n <= 0 )
+        if( n == 0 )
             _model.release();
         else
             F.rowRange(0, n*3).copyTo(_model);

@@ -91,7 +91,7 @@ public:
     };
 
     virtual void setCallback(const Ptr<PointSetRegistrator::Callback>& cb) = 0;
-    virtual bool run(InputArray m1, InputArray m2, OutputArray model, OutputArray mask) const = 0;
+    virtual bool run(InputArray m1, InputArray m2, OutputArray model, OutputArray mask, OutputArray metadata = noArray()) const = 0;
 };
 
 CV_EXPORTS Ptr<PointSetRegistrator> createRANSACPointSetRegistrator(const Ptr<PointSetRegistrator::Callback>& cb,
